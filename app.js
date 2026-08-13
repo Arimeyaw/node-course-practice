@@ -20,11 +20,16 @@ yargs.command({
         demandOption: true,
         type: 'string'
     },
-
+    body:{
+        describe: 'Note body',
+        demandOption: true,
+        type:'string'
+    }
 
   },
   handler: function (argv) {
-    console.log("adding a new note ", argv);
+    console.log("Title:" + argv.title)
+    console.log("Body" + argv.body)
   },
 });
 
@@ -54,7 +59,9 @@ yargs.command({
         console.log('listing out all the notes')
     }
 })
-console.log(yargs.argv);
+
+yargs.parse() 
+// console.log(yargs.argv);
 
 
 //Node.js module system
